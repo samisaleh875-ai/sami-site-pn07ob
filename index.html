@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلم الشطرنج للمبتدئين</title>
+    <style>
+        body { font-family: sans-serif; font-size: 20px; line-height: 1.6; padding: 15px; background: #f4f4f9; color: #333; }
+        h1 { color: #2c3e50; text-align: center; }
+        .card { background: #fff; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { width: 100%; height: 55px; background: #27ae60; color: white; border: none; border-radius: 8px; font-size: 20px; font-weight: bold; margin-top: 10px; cursor: pointer; }
+        button:active { background: #219150; }
+        .hidden { display: none; }
+        .progress { font-weight: bold; color: #e67e22; margin-bottom: 10px; }
+    </style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f7b62"></head>
+<body>
+
+    <h1>أساسيات الشطرنج</h1>
+
+    <div id="lesson-container" class="card">
+        <div id="progress" class="progress">الدرس 1 من 4</div>
+        <h2 id="lesson-title">حركة الملك</h2>
+        <p id="lesson-content">الملك هو أهم قطعة، يتحرك مربعاً واحداً فقط في أي اتجاه (أفقياً، رأسياً، أو قطرياً).</p>
+        <button onclick="nextLesson()">التالي</button>
+    </div>
+
+    <div class="card">
+        <h3>ملاحظاتك الشخصية:</h3>
+        <textarea id="notes" style="width: 100%; height: 100px; font-size: 18px; padding: 10px;" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+        <button style="background: #2980b9;" onclick="saveNotes()">حفظ الملاحظات</button>
+    </div>
+
+    <script>
+        const lessons = [
+            { title: "حركة الملك", content: "الملك يتحرك مربعاً واحداً في أي اتجاه. إذا تمت محاصرته، تنتهي اللعبة (كش ملك)." },
+            { title: "حركة الوزير", content: "الوزير أقوى قطعة، يتحرك أي عدد من المربعات في أي اتجاه (مستقيم أو قطري)." },
+            { title: "حركة القلعة", content: "تتحرك القلعة أفقياً أو رأسياً فقط لأي عدد من المربعات." },
+            { title: "حركة البيدق", content: "يتحرك البيدق للأمام فقط مربعاً واحداً، لكن في خطوته الأولى يمكنه التحرك مربعين." }
+        ];
+
+        let currentIdx = parseInt(localStorage.getItem('chessIdx')) || 0;
+
+        function updateUI() {
+            document.getElementById('lesson-title').innerText = lessons[currentIdx].title;
+            document.getElementById('lesson-content').innerText = lessons[currentIdx].content;
+            document.getElementById('progress').innerText = `الدرس ${currentIdx + 1} من ${lessons.length}`;
+            localStorage.setItem('chessIdx', currentIdx);
+        }
+
+        function nextLesson() {
+            currentIdx = (currentIdx + 1) % lessons.length;
+            updateUI();
+        }
+
+        function saveNotes() {
+            localStorage.setItem('chessNotes', document.getElementById('notes').value);
+            alert('تم الحفظ!');
+        }
+
+        window.onload = () => {
+            document.getElementById('notes').value = localStorage.getItem('chessNotes') || '';
+            updateUI();
+        };
+    </script>
+<button id="saiInst" style="display:none;width:100%;min-height:54px;margin:10px 12px 0;max-width:calc(100% - 24px);border:0;border-radius:16px;background:#15201c;color:#fff;font-size:18px;font-weight:700;font-family:inherit">تثبيت التطبيق على الجهاز</button><div style="text-align:center;margin:8px 12px 0"><a href="#" id="saiHow" style="display:inline-block;padding:9px 16px;border:1px solid #cfd8d3;border-radius:12px;color:#0f7b62;font-size:15px;text-decoration:none;background:#fff">إزاي أثبّت الصفحة دي؟</a></div><div id="saiHowS" dir="rtl" style="display:none;margin:10px 12px 0;background:#f1f4f2;border-radius:14px;padding:12px;font-size:15px;line-height:1.9;color:#15201c"><b>على الكمبيوتر (كروم أو إيدج):</b><br>النقط التلاتة &#8592; أدوات أخرى &#8592; إنشاء اختصار… &#8592; علّم على «فتح في نافذة جديدة» &#8592; إنشاء.<br><b style="display:inline-block;margin-top:6px">على الموبايل (أندرويد):</b><br>النقط التلاتة &#8592; إضافة إلى الشاشة الرئيسية.<br><b style="display:inline-block;margin-top:6px">على آيفون (سفاري):</b><br>زرار المشاركة &#8592; إضافة إلى الشاشة الرئيسية.</div><script>(function(){try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}var B=null,b=document.getElementById("saiInst");window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();B=e;if(b)b.style.display="block"});if(b)b.onclick=function(){if(!B){b.style.display="none";return}try{var p=B.prompt();if(p&&p.catch)p.catch(function(){})}catch(e){}B=null;b.style.display="none"};window.addEventListener("appinstalled",function(){if(b)b.style.display="none"});var hw=document.getElementById("saiHow"),hs=document.getElementById("saiHowS");if(hw)hw.onclick=function(e){e.preventDefault();hs.style.display=(hs.style.display==="none"?"block":"none")};})();</script><div id="saiShare" dir="rtl" style="margin:18px 12px 22px;font-family:Tahoma,Arial,sans-serif"><button id="saiSb" style="width:100%;min-height:50px;border:2px solid #0f7b62;border-radius:16px;background:transparent;color:#0f7b62;font-size:18px;font-weight:700;font-family:inherit">شارك الصفحة</button><div id="saiSm" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);align-items:flex-end;justify-content:center"><div style="background:#fff;color:#15201c;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px 16px 22px"><div style="font-size:19px;font-weight:800;text-align:center;margin-bottom:4px">شارك</div><div id="saiSu" dir="ltr" style="direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1f4f2;border-radius:12px;padding:10px;margin:10px 0;word-break:break-all">https://samisaleh875-ai.github.io/sami-site-pn07ob/</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a id="saiW" href="#" style="min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#25d366;color:#fff;font-size:18px;font-weight:700;text-decoration:none">واتساب</a><a id="saiT" href="#" style="min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#229ed9;color:#fff;font-size:18px;font-weight:700;text-decoration:none">تليجرام</a><a id="saiF" href="#" style="min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#1877f2;color:#fff;font-size:18px;font-weight:700;text-decoration:none">فيسبوك</a><a id="saiX" href="#" style="min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#111;color:#fff;font-size:18px;font-weight:700;text-decoration:none">إكس</a></div><button id="saiCp" style="width:100%;min-height:54px;margin-top:10px;border:0;border-radius:14px;background:#0f7b62;color:#fff;font-size:19px;font-weight:700;font-family:inherit">انسخ اللينك</button><button id="saiNt" style="display:none;width:100%;min-height:54px;margin-top:8px;border:1px solid #cfd8d3;border-radius:14px;background:#fff;color:#15201c;font-size:18px;font-weight:700;font-family:inherit">مشاركة من الموبايل</button><button id="saiCl" style="width:100%;min-height:48px;margin-top:8px;border:0;background:transparent;color:#5c6b64;font-size:17px;font-family:inherit">إغلاق</button></div></div><div id="saiTs" style="display:none;margin-top:8px;text-align:center;font-size:16px;color:#0f7b62"></div></div><script>(function(){var U="https://samisaleh875-ai.github.io/sami-site-pn07ob/",T="تعلم الشطرنج للمبتدئين";var PH=U.indexOf("__SAI_URL__")===0;function toast(m){var t=document.getElementById("saiTs");if(!t)return;t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2500)}function text(){return (T?T+" — ":"")+U}function open(){var m=document.getElementById("saiSm");if(!m)return;if(PH){toast("الموقع لسه مش منشور — انشره من التطبيق الأول وبعدها اللينك هيبقى جاهز");return}var q=encodeURIComponent(U);document.getElementById("saiW").href="https://wa.me/?text="+encodeURIComponent(text());document.getElementById("saiT").href="https://t.me/share/url?url="+q+"&text="+encodeURIComponent(T||"");document.getElementById("saiF").href="https://www.facebook.com/sharer/sharer.php?u="+q;document.getElementById("saiX").href="https://twitter.com/intent/tweet?url="+q+"&text="+encodeURIComponent(T||"");var nt=document.getElementById("saiNt");if(navigator.share){nt.style.display="block"}else{nt.style.display="none"}m.style.display="flex"}function close(){document.getElementById("saiSm").style.display="none"}function cp(){try{navigator.clipboard.writeText(U).then(function(){toast("اتنسخ اللينك ✅")},function(){fb()})}catch(e){fb()}}function fb(){try{var a=document.createElement("textarea");a.value=U;document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a);toast("اتنسخ اللينك ✅")}catch(e){toast("انسخ اللينك من فوق")}}document.getElementById("saiSb").onclick=open;document.getElementById("saiCl").onclick=close;document.getElementById("saiSm").onclick=function(e){if(e.target===this)close()};document.getElementById("saiCp").onclick=cp;document.getElementById("saiNt").onclick=function(){try{navigator.share({title:T||document.title,text:T,url:U})}catch(e){cp()}};})();</script></div></body>
+</html>
